@@ -1,0 +1,23 @@
+# Core
+numpy>=1.23
+scipy>=1.9
+matplotlib>=3.7
+pillow>=9.5
+
+# Video processing
+moviepy>=1.0.3,<2
+imageio>=2.31
+imageio-ffmpeg>=0.4.9
+ffmpeg-python>=0.2.0
+
+# Object detection (YOLOv8)
+ultralytics>=8.0.200
+torch>=2.0
+torchvision>=0.15
+
+# Utilities
+tqdm>=4.65
+pyyaml>=6.0
+
+# Optional: downloading videos
+pytubefix>=6.13

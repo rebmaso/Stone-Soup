@@ -18,3 +18,8 @@ htmlcov/
 
 #Animation plotting example
 docs/examples/plotting/example_animation.gif
+
+# Other
+*.mp4
+*.pt
+/venv
