@@ -122,28 +122,6 @@ VIDEO_FILENAME = "sample3"
 VIDEO_EXTENSION = ".mp4"
 VIDEO_PATH = os.path.join(os.getcwd(), VIDEO_FILENAME + VIDEO_EXTENSION)
 
-VIDEO_URL = "https://www.youtube.com/watch?v=P7X5uwQxh4M"
-
-if not os.path.exists(VIDEO_PATH):
-    yt = YouTube(
-        VIDEO_URL,
-        on_progress_callback=on_progress,
-        use_oauth=False,
-        allow_oauth_cache=True,
-    )
-
-    print(f"Downloading: {yt.title}")
-
-    stream = (
-        yt.streams
-        .filter(progressive=True, file_extension="mp4")
-        .order_by("resolution")
-        .desc()
-        .first()
-    )
-
-    stream.download(filename=VIDEO_FILENAME + VIDEO_EXTENSION)
-
 start_time = datetime.timedelta(seconds=10)
 end_time = datetime.timedelta(seconds=12)
 
@@ -188,9 +166,9 @@ detector = YOLOBoxObjectDetector(
 # detector = MetadataValueFilter(detector, "raw_box", lambda x: (x[3] - x[1]) < 0.25)
 
 
-fig2, ax2 = plt.subplots(num="TensorFlowBoxObjectDetector output")
+fig2, ax2 = plt.subplots(num="YOLOBoxObjectDetector output")
 artists2 = []
-print("Running TensorFlowBoxObjectDetector example... Be patient...")
+print("Running YOLOBoxObjectDetector example... Be patient...")
 for timestamp, detections in detector:
     if not (len(artists2)+1) % 10:
         print("Frame: {}/{}".format(len(artists2)+1, num_frames))
